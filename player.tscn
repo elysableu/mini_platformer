@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://b0rhk6mc0lw6b"]
+
+[ext_resource type="Script" uid="uid://cwfjuk43gsexq" path="res://player.gd" id="1_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://dpjmdtf5qs5fj" path="res://assets/player/purple_slime.png" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://yaa01tpmlqea" path="res://assets/player/purple_slime_squish.png" id="2_i3pqv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqtel"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_onrkg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_i3pqv")
+}],
+"loop": true,
+"name": &"move",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sweqy"]
+size = Vector2(43, 30)
+
+[node name="Player" type="CharacterBody2D"]
+collision_mask = 2
+script = ExtResource("1_i3pqv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_hqtel")
+animation = &"move"
+frame = 1
+frame_progress = 0.112156
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 10)
+shape = SubResource("RectangleShape2D_sweqy")
